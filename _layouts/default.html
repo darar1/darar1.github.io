@@ -48,9 +48,9 @@
                         {% for item in sorted_news %}
                             <li>
                                 <strong>{{ item.date | date_to_string }}:</strong>
-                                <a href="https://www.nature.com/articles/s41746-025-01475-8.pdf" target="_blank">{{ item.title }} </a>
+                                {% if item.link %}<a href="{{ item.link }}" target="_blank">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}
                                 {% if item.excerpt %}
-                                    <p>{{ item.excerpt | strip_html }}</p>
+                                    {{ item.excerpt }}
                                 {% endif %}
                             </li>
                         {% endfor %}
